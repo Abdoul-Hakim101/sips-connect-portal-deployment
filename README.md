@@ -1,43 +1,48 @@
-# SIPS.Connect.Portal
+# SIPS.Connect.Portal (Docker Deployment Guide)
 
 [![Docker Pulls](https://img.shields.io/docker/pulls/abdoulhakim/sips-connect-portal)](https://hub.docker.com/r/abdoulhakim/sips-connect-portal)
 [![Docker Image Size](https://img.shields.io/docker/image-size/abdoulhakim/sips-connect-portal/latest)](https://hub.docker.com/r/abdoulhakim/sips-connect-portal)
-[![Docker](https://img.shields.io/badge/docker-ready-blue)](https://www.docker.com/)
-[![HTTPS](https://img.shields.io/badge/https-enabled-green)](#)
+[![Docker Tag](https://img.shields.io/docker/v/abdoulhakim/sips-connect-portal/latest)](https://hub.docker.com/r/abdoulhakim/sips-connect-portal/tags)
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
+[![HTTPS](https://img.shields.io/badge/HTTPS-enabled-green)](#)
 
-A **Dockerized Next.js portal** for the SIPS Connect platform, running with HTTPS and **UI-driven runtime configuration**.
+A **Dockerized Next.js management portal** for the **Somali Instant Payment System (SIPS) Connect** platform, running with secure HTTPS by default and **UI-driven runtime configuration**.
 
-No `.env` files.
-No rebuilds for config changes.
-Just start the container and configure everything from the UI.
+- **Zero `.env` files** required for runtime setup.
+- **No container rebuilds** needed for configuration changes.
+- **UI-managed setup**: Start the container and configure API endpoints and Keycloak directly from the browser interface.
+
+---
+
+## Ownership, Authorship & Licensing
+
+This repository is owned by **SOMALI PAYMENT SWITCH (SPS) LTD**.
+
+### Technical Leadership & Developers
+
+- **Abdihakim Mohamed** ([@Abdoul-Hakim101](https://github.com/Abdoul-Hakim101)): Lead UI Portal Developer and Docker Container Maintainer (`abdoulhakim/sips-connect-portal`).
+- **Abdulshakur Ahmed Aided** ([@hanadderia](https://github.com/hanadderia)): SIPS System Architect and Technical Lead.
+- **Abdi-nasir** ([@Abdi-nasir](https://github.com/Abdi-nasir)): UI Portal Developer and Contributor.
+
+This repository is released under the **Apache License 2.0**.
 
 ---
 
 ## 🔖 Branching & Releases
 
-- `main` → always points to the latest stable version
-- `release/x.y.z` → frozen release branches for previous versions
+- `main` → Always points to the latest stable release (`abdoulhakim/sips-connect-portal:latest`).
+- `release/x.y.z` → Frozen release branches for legacy versions.
 
 ---
 
 ## ✨ Key Features
 
-* 🔐 HTTPS enabled by default
-* 🧠 Runtime configuration via JSON (editable in UI)
-* 🚫 No `.env` files required
-* ♻️ Persistent config across restarts
-* 🔑 Keycloak authentication support
-* 🐳 Docker Hub–ready image
-* 🧼 Clean separation of code, config, and secrets
-
-
-
-This makes the portal:
-
-* Easier to deploy
-* Safer to share
-* Faster to configure
-* Friendlier for non-developers
+* 🔐 **HTTPS Enabled**: Custom HTTPS server with SSL/TLS certificate mounting.
+* 🧠 **UI-Driven Config**: Runtime configuration via JSON (`ui-config/settings.json`), editable directly from `/setup-config`.
+* 🚫 **No Hardcoded Secrets**: Complete separation of code, secrets, and deployment configuration.
+* 🔑 **Keycloak Authentication**: Integrated Keycloak OIDC authentication support.
+* 🐳 **Docker Hub Ready**: Production-optimized container image (`abdoulhakim/sips-connect-portal`).
+* 🛡️ **Profile Guards**: Profile-based feature visibility (`dev`, `test`, `prod`) to enforce production security.
 
 ---
 
@@ -46,26 +51,26 @@ This makes the portal:
 ```
 SIPS.Connect.Portal/
 ├── tls-certs/                # TLS certificates (user-provided)
-│   ├── tls.crt               # TLS certificate Provided by user
-│   └── tls.key               # TLS private key Provided by user
-├── ui-config/                # Runtime configuration (included by default)
-│   └── settings.json
-├── docker-compose.yml
-├── Dockerfile
-├── entrypoint-https.sh
+│   ├── tls.crt               # User TLS certificate
+│   └── tls.key               # User TLS private key
+├── ui-config/                # Persistent runtime configuration
+│   └── settings.json         # Runtime configuration file
+├── docker-compose.yml        # Docker Compose deployment file
+├── Dockerfile                # Portal container build file
+├── entrypoint-https.sh       # Container startup script
 ├── .gitignore
 ├── .dockerignore
 └── README.md
 ```
 
-> ✅ The project ships with a default `settings.json`
-> ❗ The **only required user setup** is providing TLS certificates
+> ✅ Ships with default `ui-config/settings.json`.
+> ❗ The **only required user setup** is providing TLS certificates in `tls-certs/`.
 
 ---
 
-## 🔐 TLS Certificates (Required)
+## 🔐 TLS Certificates Setup (Required)
 
-### Local Development (Self-Signed)
+### Local Development (Self-Signed Certificates)
 
 ```bash
 mkdir -p tls-certs
@@ -75,7 +80,7 @@ openssl genrsa -out tls.key 2048
 openssl req -new -x509 -key tls.key -out tls.crt -days 365 -subj "/CN=127.0.0.1"
 ```
 
-Result:
+Resulting folder structure:
 
 ```
 tls-certs/
@@ -85,9 +90,9 @@ tls-certs/
 
 ---
 
-## ⚙️ Runtime Configuration (settings.json)
+## ⚙️ Runtime Configuration (`ui-config/settings.json`)
 
-The application ships with a default config file:
+The application ships with a default configuration schema:
 
 ```json
 {
@@ -109,55 +114,59 @@ The application ships with a default config file:
 }
 ```
 
-### What this controls
+### What This Controls
 
-* API base URL
-* Keycloak authentication
-* Active profile (`dev | test | prod`)
-* UI behavior guards
+- **API Base URL**: Backend SIPS Connect gateway endpoints.
+- **Keycloak Auth**: Realm, client ID, and Keycloak server URL.
+- **Active Profile**: `dev`, `test`, or `prod` (controls feature visibility).
+- **UI Behavior Guards**: Force setup form completion prior to accessing dashboard views.
 
-All values can be **updated directly from the UI** after startup.
+All values can be updated directly from the UI after startup.
 
 ---
 
 ## 🐳 Running the Application
 
+### Option 1: Using Docker Hub Image Directly
+
+```bash
+docker pull abdoulhakim/sips-connect-portal:latest
+```
+
+### Option 2: Using Docker Compose
+
+1. Ensure `tls-certs/tls.crt` and `tls-certs/tls.key` exist.
+2. Run the container:
+
 ```bash
 docker-compose up -d
 ```
 
-Then open:
+3. Open your browser at:
 
 ```
 https://localhost:3000
 ```
 
-Accept the browser warning if using self-signed certificates.
+*(Accept the browser self-signed certificate notice if testing locally).*
 
 ---
 
 ## 🖼️ First-Time Setup (UI Flow)
 
-When the portal starts for the first time:
+1. Portal starts and loads default configuration from `ui-config/settings.json`.
+2. Setup screen is automatically displayed at `/setup-config`.
+3. User inputs API and Keycloak connection details.
+4. Settings are saved to disk (`settings.json`).
+5. Dashboard features unlock according to the selected environment profile.
 
-1. Default configuration is loaded
-2. Setup screen is displayed
-3. User enters API & Keycloak details
-4. Configuration is saved to disk
-5. Portal becomes fully operational
-
-### Screenshots
+### Initial Setup View
 ![Initial Setup](screenshots/190617.png)
+
 ---
 
-## 📌 Summary
+## 📌 Maintenance & Governance
 
-**User responsibilities:**
-
-* Provide TLS certificates
-
-**Everything else:**
-
-* Handled by the application UI
-
-This is intentional by design.
+- **Repository Owner**: SOMALI PAYMENT SWITCH (SPS) LTD
+- **Docker Hub Container**: [`abdoulhakim/sips-connect-portal`](https://hub.docker.com/r/abdoulhakim/sips-connect-portal)
+- **License**: Apache License 2.0
