@@ -42,7 +42,7 @@ This repository is released under the **Apache License 2.0**.
 * 🚫 **No Hardcoded Secrets**: Complete separation of code, secrets, and deployment configuration.
 * 🔑 **Keycloak Authentication**: Integrated Keycloak OIDC authentication support.
 * 🐳 **Docker Hub Ready**: Production-optimized container image (`abdoulhakim/sips-connect-portal`).
-* 🛡️ **Profile Guards**: Profile-based feature visibility (`dev`, `test`, `prod`) to enforce production security.
+* 🛡️ **Profile Guards**: Profile-based feature visibility (`uat`, `sit`, `prod`) to enforce production security.
 
 ---
 
@@ -55,6 +55,7 @@ SIPS.Connect.Portal/
 │   └── tls.key               # User TLS private key
 ├── ui-config/                # Persistent runtime configuration
 │   └── settings.json         # Runtime configuration file
+├── runtime-config/           # Persisted payment and verification form settings
 ├── docker-compose.yml        # Docker Compose deployment file
 ├── Dockerfile                # Portal container build file
 ├── entrypoint-https.sh       # Container startup script
@@ -64,7 +65,7 @@ SIPS.Connect.Portal/
 ```
 
 > ✅ Ships with default `ui-config/settings.json`.
-> ❗ The **only required user setup** is providing TLS certificates in `tls-certs/`.
+> ❗ Required setup includes TLS certificates in `tls-certs/`; the UI configuration and `runtime-config/` directory are mounted into the container.
 
 ---
 
@@ -105,7 +106,7 @@ The application ships with a default configuration schema:
       "realm": "",
       "clientId": ""
     },
-    "profile": "dev",
+    "profile": "uat",
     "uiGuards": {
       "forceFormCompletion": true,
       "setupConfirmed": false
@@ -118,7 +119,7 @@ The application ships with a default configuration schema:
 
 - **API Base URL**: Backend SIPS Connect gateway endpoints.
 - **Keycloak Auth**: Realm, client ID, and Keycloak server URL.
-- **Active Profile**: `dev`, `test`, or `prod` (controls feature visibility).
+- **Active Profile**: `uat`, `sit`, or `prod` (controls feature visibility).
 - **UI Behavior Guards**: Force setup form completion prior to accessing dashboard views.
 
 All values can be updated directly from the UI after startup.
@@ -136,13 +137,14 @@ docker pull abdoulhakim/sips-connect-portal:latest
 ### Option 2: Using Docker Compose
 
 1. Ensure `tls-certs/tls.crt` and `tls-certs/tls.key` exist.
-2. Run the container:
+2. Ensure `runtime-config/` exists and is writable by the container.
+3. Run the container:
 
 ```bash
 docker-compose up -d
 ```
 
-3. Open your browser at:
+4. Open your browser at:
 
 ```
 https://localhost:3000
