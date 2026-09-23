@@ -166,13 +166,13 @@ https://localhost:3000
 5. Dashboard features unlock according to the selected environment profile.
 
 ### Initial Setup View
-![Initial Setup](screenshots/190618.png)
+![Initial Setup](screenshots/190617.png)
 
 ### Configuration Correction View
 
 If the API or Keycloak values entered during initial setup are incorrect, open `/setup-config` again and update them.
 
-![Configuration correction](screenshots/190617.png)
+![Configuration correction](screenshots/190618.png)
 
 ---
 
