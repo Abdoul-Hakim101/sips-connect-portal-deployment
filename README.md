@@ -55,7 +55,7 @@ SIPS.Connect.Portal/
 │   └── tls.key               # User TLS private key
 ├── ui-config/                # Persistent runtime configuration
 │   └── settings.json         # Runtime configuration file
-├── runtime-config/           # Persisted payment and verification form settings
+├── ui-runtime-config/        # Persisted payment and verification form settings
 ├── docker-compose.yml        # Docker Compose deployment file
 ├── Dockerfile                # Portal container build file
 ├── entrypoint-https.sh       # Container startup script
@@ -65,7 +65,7 @@ SIPS.Connect.Portal/
 ```
 
 > ✅ Ships with default `ui-config/settings.json`.
-> ❗ Required setup includes TLS certificates in `tls-certs/`; the UI configuration and `runtime-config/` directory are mounted into the container.
+> ❗ Required setup includes TLS certificates in `tls-certs/`; the UI configuration and `ui-runtime-config` directory are mounted into the container.
 
 ---
 
@@ -137,7 +137,7 @@ docker pull abdoulhakim/sips-connect-portal:latest
 ### Option 2: Using Docker Compose
 
 1. Ensure `tls-certs/tls.crt` and `tls-certs/tls.key` exist.
-2. Ensure `runtime-config/` exists and is writable by the container.
+2. Ensure `ui-runtime-config` exists and is writable by the container.
 3. Run the container:
 
 ```bash
@@ -163,7 +163,7 @@ https://localhost:3000
 5. Dashboard features unlock according to the selected environment profile.
 
 ### Initial Setup View
-![Initial Setup](screenshots/190617.png)
+![Initial Setup](screenshots/190618.png)
 
 ---
 

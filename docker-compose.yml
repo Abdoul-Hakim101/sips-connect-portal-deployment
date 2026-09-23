@@ -13,7 +13,7 @@ services:
     volumes:
       - ./tls-certs:/app/certs:ro
       - ./ui-config/settings.json:/app/app-config.json:rw
-      - ./runtime-config:/app/runtime-config:rw
+      - ./ui-runtime-config:/app/runtime-config:rw
     networks:
       - sips-network
 
