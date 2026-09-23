@@ -56,6 +56,9 @@ SIPS.Connect.Portal/
 ├── ui-config/                # Persistent runtime configuration
 │   └── settings.json         # Runtime configuration file
 ├── ui-runtime-config/        # Persisted payment and verification form settings
+├── screenshots/               # Setup documentation screenshots
+│   ├── 190617.png             # Configuration correction screen
+│   └── 190618.png             # Initial setup screen
 ├── docker-compose.yml        # Docker Compose deployment file
 ├── Dockerfile                # Portal container build file
 ├── entrypoint-https.sh       # Container startup script
@@ -164,6 +167,38 @@ https://localhost:3000
 
 ### Initial Setup View
 ![Initial Setup](screenshots/190618.png)
+
+### Configuration Correction View
+
+If the API or Keycloak values entered during initial setup are incorrect, open `/setup-config` again and update them.
+
+![Configuration correction](screenshots/190617.png)
+
+---
+
+## 🛠️ Troubleshooting
+
+### Reopen setup
+
+Open `/setup-config` to correct the API base URL, Keycloak URL, realm, client ID, or active profile. Changes are saved to `ui-config/settings.json`.
+
+### Configuration files
+
+The container requires `ui-config/settings.json` mounted as `/app/app-config.json` and a writable `ui-runtime-config/` directory mounted as `/app/runtime-config`.
+
+### TLS certificates
+
+The container requires `tls-certs/tls.crt` and `tls-certs/tls.key`. It will stop if either file is missing.
+
+### Profiles and certificates
+
+Use `uat`, `sit`, or `prod` as the active profile. `SIPS_BACKEND_ALLOW_SELF_SIGNED=true` is intended only for UAT/SIT and must be disabled for PROD.
+
+### View logs
+
+```powershell
+docker compose logs -f portal
+```
 
 ---
 
