@@ -1,7 +1,7 @@
 name: sips-connect
 services:
   portal:
-    image: abdoulhakim/sips-connect-portal:latest
+    image: somalipaymentswitch/sps-connect-portal:2.0.1
     ports:
       - "3000:3000"
     environment:

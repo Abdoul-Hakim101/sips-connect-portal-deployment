@@ -1,8 +1,8 @@
 # SIPS.Connect.Portal (Docker Deployment Guide)
 
-[![Docker Pulls](https://img.shields.io/docker/pulls/abdoulhakim/sips-connect-portal)](https://hub.docker.com/r/abdoulhakim/sips-connect-portal)
-[![Docker Image Size](https://img.shields.io/docker/image-size/abdoulhakim/sips-connect-portal/latest)](https://hub.docker.com/r/abdoulhakim/sips-connect-portal)
-[![Docker Tag](https://img.shields.io/docker/v/abdoulhakim/sips-connect-portal/latest)](https://hub.docker.com/r/abdoulhakim/sips-connect-portal/tags)
+[![Docker Pulls](https://img.shields.io/docker/pulls/somalipaymentswitch/sps-connect-portal)](https://hub.docker.com/r/somalipaymentswitch/sps-connect-portal)
+[![Docker Image Size](https://img.shields.io/docker/image-size/somalipaymentswitch/sps-connect-portal/2.0.1)](https://hub.docker.com/r/somalipaymentswitch/sps-connect-portal)
+[![Docker Tag](https://img.shields.io/docker/v/somalipaymentswitch/sps-connect-portal/2.0.1)](https://hub.docker.com/r/somalipaymentswitch/sps-connect-portal/tags)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![HTTPS](https://img.shields.io/badge/HTTPS-enabled-green)](#)
 
@@ -18,19 +18,13 @@ A **Dockerized Next.js management portal** for the **Somali Instant Payment Syst
 
 This repository is owned by **SOMALI PAYMENT SWITCH (SPS) LTD**.
 
-### Technical Leadership & Developers
-
-- **Abdihakim Mohamed** ([@Abdoul-Hakim101](https://github.com/Abdoul-Hakim101)): Lead UI Portal Developer and Docker Container Maintainer (`abdoulhakim/sips-connect-portal`).
-- **Abdulshakur Ahmed Aided** ([@hanadderia](https://github.com/hanadderia)): SIPS System Architect and Technical Lead.
-- **Abdi-nasir** ([@Abdi-nasir](https://github.com/Abdi-nasir)): UI Portal Developer and Contributor.
-
 This repository is released under the **Apache License 2.0**.
 
 ---
 
 ## 🔖 Branching & Releases
 
-- `main` → Always points to the latest stable release (`abdoulhakim/sips-connect-portal:latest`).
+- Release `2.0.1` → `somalipaymentswitch/sps-connect-portal:2.0.1` (immutable Docker Hub tag).
 - `release/x.y.z` → Frozen release branches for legacy versions.
 
 ---
@@ -41,7 +35,7 @@ This repository is released under the **Apache License 2.0**.
 * 🧠 **UI-Driven Config**: Runtime configuration via JSON (`ui-config/settings.json`), editable directly from `/setup-config`.
 * 🚫 **No Hardcoded Secrets**: Complete separation of code, secrets, and deployment configuration.
 * 🔑 **Keycloak Authentication**: Integrated Keycloak OIDC authentication support.
-* 🐳 **Docker Hub Ready**: Production-optimized container image (`abdoulhakim/sips-connect-portal`).
+* 🐳 **Docker Hub Ready**: Production image `somalipaymentswitch/sps-connect-portal:2.0.1`, published for Linux `amd64` and `arm64`.
 * 🛡️ **Profile Guards**: Profile-based feature visibility (`uat`, `sit`, `prod`) to enforce production security.
 
 ---
@@ -60,8 +54,6 @@ SIPS.Connect.Portal/
 │   ├── 190617.png             # Configuration correction screen
 │   └── 190618.png             # Initial setup screen
 ├── docker-compose.yml        # Docker Compose deployment file
-├── Dockerfile                # Portal container build file
-├── entrypoint-https.sh       # Container startup script
 ├── .gitignore
 ├── .dockerignore
 └── README.md
@@ -131,10 +123,12 @@ All values can be updated directly from the UI after startup.
 
 ## 🐳 Running the Application
 
-### Option 1: Using Docker Hub Image Directly
+### Option 1: Using the Published Multi-Architecture Docker Hub Image
+
+Docker Hub tags in the `somalipaymentswitch` organization are immutable. The `2.0.1` image supports Linux `amd64` and `arm64`; Docker selects the matching platform automatically.
 
 ```bash
-docker pull abdoulhakim/sips-connect-portal:latest
+docker pull somalipaymentswitch/sps-connect-portal:2.0.1
 ```
 
 ### Option 2: Using Docker Compose
@@ -144,7 +138,8 @@ docker pull abdoulhakim/sips-connect-portal:latest
 3. Run the container:
 
 ```bash
-docker-compose up -d
+docker compose pull portal
+docker compose up -d --force-recreate portal
 ```
 
 4. Open your browser at:
@@ -205,5 +200,5 @@ docker compose logs -f portal
 ## 📌 Maintenance & Governance
 
 - **Repository Owner**: SOMALI PAYMENT SWITCH (SPS) LTD
-- **Docker Hub Container**: [`abdoulhakim/sips-connect-portal`](https://hub.docker.com/r/abdoulhakim/sips-connect-portal)
+- **Docker Hub Container**: [`somalipaymentswitch/sps-connect-portal`](https://hub.docker.com/r/somalipaymentswitch/sps-connect-portal)
 - **License**: Apache License 2.0
